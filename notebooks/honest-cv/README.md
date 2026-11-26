@@ -20,3 +20,5 @@ edges refitted inside each fold, a measurement of public-board noise, and a tabl
 - Kaggle version 4 (2026-11-26): the stacker and zones come from `src/stack.py` and `src/zones.py`, section 7
   adds the D35 simulation of public-board blending, section 9 five more negatives (D32-D34). Local check on
   cached runs: the same scores as version 2 (stack 0.95129, with zones 0.95135, 5 of 5 folds up).
+  The Kaggle run (finished 23:20, about 2.6 h) printed the same: members 0.94949 to 0.95092, stack 0.95129,
+  with zones 0.95135, 5 of 5 folds up; 16,730 of 299,984 test rows in a zone. Not submitted.
