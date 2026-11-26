@@ -2,7 +2,7 @@
 
 DRAFT, not posted. Fill in the [PRIVATE] fields after 2026-11-30 and remove this line.
 
-Private score [PRIVATE], rank [PRIVATE]. Both final files were chosen by nested 5-fold CV, never by the public board. Code, every run and every failure are in the repo: https://github.com/kabartay/playground-series-s6e11 (`docs/FINDINGS.md` is the long version of this post).
+Private score [PRIVATE], rank [PRIVATE]. Both final files were chosen by nested 5-fold CV, never by the public board. Code, every run and every failure are in the repo: https://github.com/kabartay/playground-series-s6e11 (`docs/FINDINGS.md` is the long version of this post; `docs/DESIGN.md` logs all 35 rounds of decisions).
 
 ## Results
 
@@ -72,17 +72,22 @@ Three small steps passed the 4-of-5 rule after that:
 - MinMax tail selection (let the most confident member decide the agreed tails): lower at every threshold tried.
 - A residual booster started from the stack's logit: stops after 1 to 7 rounds.
 - A FinTFM linear-readout member (my own small tabular foundation model): CV 0.94054, no stack gain.
+- A fifth stack in the mean of four: a bagged stack (16 logistic stackers on random halves of 173 members) 0.95269, 0 of 5 folds up. Nested weights, G-mean, median, trimmed or least-correlated combinations of the stacks: 0.95268 to 0.95273, at most 3 of 5. The stacks correlate at 0.995 to 0.998, so how they are combined hardly matters.
+- Ideas from older fraud competitions: undersampling bags (every fraud, 25% of legitimate rows per seed; Playground S3E4) 0.95033 against 0.95043; IEEE-CIS-style mean and SD per exact value, -0.0008 on 0 of 5 folds (the generator recombines values, so a value has no "client"); Isolation Forest and PCA reconstruction error, 0.811 alone without labels and nothing once 11,689 frauds are labelled.
+- Test predictions from one refit on all rows instead of the mean of the fold models. CV cannot see this choice, so we simulated it one level down (each outer fold as the test set): the GLM lost 0.0001 on 4 of 5 folds, the GLM-start booster gained 0.0001 on 3 of 5, following its round count. Kept the fold mean.
 - Pseudo-labelling: not run. A learning curve on the best booster (folds 0 and 1) still rises, by +0.0007 for the last 140k labelled rows. But with no train/test shift, pseudo-labels carry nothing the model that made them does not already know.
 
 ## On the board
 
-On our folds every CV-backed result meets at about 0.9526: the wide stack 0.95257, a 278-model pool (yashteotia) 0.95261, DavutKursun's 95-member stack 0.95257 and `stack_pubwz` 0.95263. DavutKursun's notebook calls it *The 0.9526 Wall*. The public board sits higher. We did not probe it. yashteotia's simulation on OOF rows found that selecting by a 60,000-row "public" sample gained +0.00027 there and lost 0.00010 on the 240,000 "private" rows, which is why both picks are the two best files by CV. [PRIVATE: one line on how the private board compared.]
+On our folds every CV-backed result meets at about 0.9526: the wide stack 0.95257, a 278-model pool (yashteotia) 0.95261, DavutKursun's 95-member stack 0.95257 and `stack_pubwz` 0.95263. DavutKursun's notebook calls it *The 0.9526 Wall*. Averaging four independent stacks got us 0.0001 past it, and nothing we found went further.
+
+The public board sits higher. In the last week its top (0.957 and up) came from board models: blends of a few hundred scored submissions with weights fitted to their public scores, then pushed further along the same direction. They have no out-of-fold check. We did not probe the board, but we rebuilt the situation on labelled training rows: a random 60,000 rows (about 1,000 frauds) played the public part, the other 640,000 the private part, and 271 out-of-fold members played the scored files. A blend fitted on the "public" rows gained 0.0004 to 0.0036 there and lost 0.0005 to 0.0020 on the "private" rows, in all 20 random splits; pushing it 45% further, as the continuation notebooks did, roughly doubled the loss. Fitting on the labels is more than a few hundred scores reveal, so the sizes are an upper bound, but the sign never changed. The same honest file's AUC on a 60,000-row sample moved with an SD of 0.0029, wider than the whole public top. yashteotia's simulation found the same direction for selecting files by a public sample (+0.00027 there, -0.00010 on the rest). Both our picks are therefore the two best files by CV. [PRIVATE: one line on how the private board compared.]
 
 ## Notebooks
 
-- *S6E11 | Own Models Only | Honest 5-Fold CV*: six own models, stack and zones, no public files (public 0.95155).
+- *S6E11 | Own Models Only | Honest 5-Fold CV*: six own models, stack and zones, no public files (public 0.95155); version 4 adds the board simulation above.
 - *FinTFM Starter: Playground Series S6E11*: the foundation-model readout, as a starting point rather than a competitive entry (public 0.94105).
 
 ## Thanks
 
-Public OOF files and ideas from goodpjw2008, amanatar, busyaprime, dariushafshar, alexchilton, megayak, mathsonchain, Masaya Kawamata, yekenot, wenimohamed, mojjeed and DavutKursun; notebooks and discussions read for ideas from Georgy Mamarin, Alex Chilton, evgendvorkin, aphoristicartist, daoviet, Weni Mohamed, asteriospanoras, yashteotia and Chris Deotte. Licences for each source are listed in `docs/FINDINGS.md` section 10. Our code is our own; the encoding and stacking methods are published prior art.
+Public OOF files and ideas from goodpjw2008, amanatar, busyaprime, dariushafshar, alexchilton, megayak, mathsonchain, Masaya Kawamata, yekenot, wenimohamed, mojjeed, DavutKursun and dhananjayk2609; notebooks and discussions read for ideas from Georgy Mamarin, Alex Chilton, evgendvorkin, aphoristicartist, daoviet, Weni Mohamed, asteriospanoras, yashteotia and Chris Deotte. Licences for each source are listed in `docs/FINDINGS.md` section 10. Our code is our own; the encoding and stacking methods are published prior art.
