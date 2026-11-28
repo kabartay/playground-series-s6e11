@@ -1432,3 +1432,32 @@ the D27/D31/D32 additions all below 4 of 5 folds, the expected gain is below the
 For the write-up, aphoristicartist's notebook draws model geometry from OOF vectors alone: rank correlation
 and clustering of members, and a fraud/clean score lattice that shows which score band holds the AUC still
 to be won. Both can be drawn from our `runs/` without training anything.
+
+## D37. The geometry of what the members learn (figures, no training)
+
+Why: aphoristicartist's notebook draws model geometry from OOF vectors alone; the same views on our pool
+explain why stacking stopped paying. `src/research_geometry.py` writes `docs/figures/members.png` and
+`docs/figures/stack.png` from `runs/` and the unzoned `stack_pub4wz` OOF (zones applied in-fold).
+
+Members: 271 complete OOF vectors, 256 with AUC >= 0.945 (weaker ones only stretch the scales). Rank
+correlation on a fixed 100,000 rows: median 0.976, 5th percentile 0.944; average-linkage clustering gives 66
+groups at correlation >= 0.99. Families by run name: 147 gradient-boosted trees (best 0.95151), 46 GLMs
+(0.95159), 33 nets (0.95031), 15 language-model members (0.95147), 2 wide public stacks (0.95257), 13 others
+(TabPFN, EBM, FinTFM; 0.95059). In the MDS map the families overlap in one cloud; only a few weak trees,
+nets and LM members sit apart.
+
+Final stack (OOF AUC 0.95273, 1 - AUC = 0.04727): each fraud costs the clean rows scored above it. By the
+fraud's score percentile:
+
+| Band | Frauds | Share of frauds | Share of the AUC still lost |
+| --- | --- | --- | --- |
+| 0-50 | 125 | 1.1% | 14.2% |
+| 50-80 | 732 | 6.3% | 39.1% |
+| 80-95 | 2,189 | 18.7% | 35.8% |
+| 95-99 | 3,873 | 33.1% | 10.2% |
+| 99-100 | 4,770 | 40.8% | 0.7% |
+
+Reading: three quarters of the remaining loss sits with the 25% of frauds scored between the 50th and 95th
+percentile. A member adds AUC only if it ranks those frauds higher than the pool does, and the pool's
+members agree with each other at a median 0.976, which is why D27-D36 additions stayed below 4 of 5 folds.
+

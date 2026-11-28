@@ -145,6 +145,20 @@ Each was measured on the shared folds and rejected by the 4-of-5 rule. Details a
 - The public board holds about a thousand fraud rows. Its differences of a few ten-thousandths are noise,
   so it is a sanity check, not a selector. Adversarial validation cannot tell train from test (AUC 0.500).
 
+### What the members learn (D37)
+
+![Rank correlation and MDS map of 256 members](docs/figures/members.png)
+
+The 256 members with OOF AUC of at least 0.945 have a median rank correlation of 0.976 and fall into 66
+groups at a correlation of 0.99. Trees, GLMs, nets and language models overlap in one cloud, so a new
+member of a known family adds little; stacking stopped paying near 0.9527.
+
+![Fraud rate by score and where the remaining AUC is lost](docs/figures/stack.png)
+
+Of the AUC the final stack still loses (1 - 0.95273), 75% comes from the 25% of frauds scored between the
+50th and 95th percentile, and under 1% from the 41% already in the top 1%. A member that helps has to lift
+those middle frauds.
+
 ## Quick start
 
 Requires Python 3.12, [uv](https://docs.astral.sh/uv/) and a configured
@@ -191,6 +205,7 @@ on the shared folds, so any set of runs can be stacked.
 | `import_public.py` | imports public OOF banks after fold, shape and AUC checks |
 | `stack_ideas.py`, `minmax_tails.py`, `residual.py` | stacker experiments (D28, D29) |
 | `adv_val.py`, `research_artefacts.py`, `research_ogmatch.py` | measurements: train/test shift, generator artefacts |
+| `research_board_sim.py`, `research_zone_ext.py`, `research_geometry.py` | board-model simulation (D35), wider zones (D36), member and stack figures (D37) |
 | `train_lm.py` | target-first GPT-2 member (GPU; launched on RunPod by `scripts/runpod_lm.py`) |
 | `train_fintfm.py`, `train_readout.py`, `probe_readout.py` | FinTFM members and probes |
 
