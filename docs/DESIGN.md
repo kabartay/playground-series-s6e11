@@ -11,9 +11,11 @@ rows added to each training fold (0 = not used).
 
 | Run | Round | Model | Features | Orig | CV AUC | Fold SD |
 | --- | --- | --- | --- | --- | --- | --- |
+| stack_pub4wz + mzishran's wider zones 2 and 3 (D36; edges read off all training rows, so optimistic) | 23 | zone 2 velocity <= 5.8, zone 3 risk edge 34.3; up on 5 of 5 folds by 0.00001, not adopted: the in-fold search of the same edges loses |  |  | 0.95274 |  |
 | stack_pub4wz: mean of 4 nested stacks (stack_pub5, wide LM, DavutKursun wall, dhananjayk2609 wide), + zones 1-4 (D31) | 22 | fit-free logit-rank average, zone rows sent to the bottom; up on 5 of 5 folds over stack_pubwz | | | **0.95273** | |
 | stack_pub4wz + bagged own stack as a fifth (D32 main test; 16 logistic stackers on random halves of D20's 173 members) | 22 | fit-free mean of 5, + zones; up on 0 of 5 folds, not adopted |  |  | 0.95269 |  |
 | nested logistic weights of the four stacks in stack_pub4wz (D32) | 22 | logistic on 4 logit-ranks, + zones; up on 2 of 5 folds |  |  | 0.95268 |  |
+| stack_pub4wz + zone 2 velocity and zone 3 risk edges searched in-fold (D36) | 23 | just below the lowest training-fold fraud; one fraud sent to the bottom in fold 0 (-0.00040), not adopted |  |  | 0.95266 |  |
 | stack_pubwz + 0.05-0.1 megayak 4-epoch RealMLP, weight chosen inside the folds (D31) | 22 | fit-free average + one member; up on 4 of 5 folds, within selection noise, superseded | | | 0.95265 | |
 | stack_pubwz: 0.5 stack_pub5 + 0.5 wide LM stack, + zones 1-4 (D29) | 20 | fit-free logit-rank average, zone rows sent to the bottom | | | 0.95263 | |
 | wide LM stack + zones 1-4 (D29; 2 of 5 folds against stack_pub5z) | 20 | public stack, zone rows sent to the bottom | | | 0.95261 | |
@@ -1395,3 +1397,38 @@ reveal, so these sizes are an upper bound for a real board model; the sign is th
 public climb (about +0.0035 from honest stacks near 0.9535 to 0.95687-0.95725) sits in the range of the C=0.1 to
 C=1 rows, whose private losses are 0.0007 to 0.0020. Our finals stay `stack_pub4wz` and `stack_pubwz`, chosen
 without the public board. The honest-CV notebook (version 4) reports this table.
+
+
+## D36. Round twenty-five: notebooks of 2026-11-28 and wider zero-fraud zones (null)
+
+Why: 18 public notebooks of 2026-11-27/28, read as text. Most repeat what we have: GLM-boost with target
+encoding, RealMLP, plain GBDT/RF/MLP ensembles, the original 20,000 rows (D2), board models and their
+continuations (D35), and our zones 1-4 exactly. sametsssx stacks 312 public and own OOF members with one L2
+logistic regression on probit ranks (de-duplicated at correlation 0.9995, members below 0.945 dropped, C=0.03)
+and reports CV 0.95272, public 0.95311: level with `stack_pub4wz` (0.95273, public 0.95325). evgendvorkin's
+wide LM stack (0.952642) was configured on full OOF; its own held-out figure is 0.95258.
+
+One idea was cheap to test. mzishran widens zone 2 (velocity limit 4.1 to 5.8 at merchant risk <= 20) and
+zone 3 (merchant-risk edge 33.8 to 34.3) because the added training rows hold no fraud; 550 test rows join the
+zones. `src/research_zone_ext.py` scores it on the unzoned `stack_pub4wz` OOF:
+
+| Zones | CV | Folds | Up on current | Held-out zone rows | Frauds among them |
+| --- | --- | --- | --- | --- | --- |
+| current zones 1-4 | 0.95273 | 0.95193 0.95276 0.95755 0.95293 0.94851 | | 39,149 | 0 |
+| published extension (velocity 5.8, risk 34.3) | 0.95274 | 0.95193 0.95277 0.95756 0.95294 0.94852 | 5 of 5 | 40,447 | 0 |
+| every merchant-risk edge uncapped | 0.95268 | 0.95193 0.95276 0.95725 0.95294 0.94852 | 4 of 5 | 41,558 | 2 |
+| zone 2 and 3 edges searched in-fold | 0.95266 | 0.95153 0.95277 0.95756 0.95294 0.94852 | 4 of 5 | 41,177 | 1 |
+
+Reading: the published values pass the fold check by 0.00001, but they were chosen on all training rows, so
+zero held-out frauds is built in. Searching the same two edges on the training folds alone gives velocity
+< 5.9 in four folds and < 6.6 in fold 0, where one held-out fraud lands in the zone and the fold loses 0.00040.
+An edge found the honest way does not hold, so the gain is selection, not signal. Not adopted; finals unchanged.
+
+Members not yet in our pool, left untested: sametsssx's 58 own members, mikhailnaumov's single XGBoost
+(`XGB2_12`) and DavutKursun's TabPFN-3.5 / TabICLv2 (OOF 0.94853 / 0.94601; +0.00109 on his three-member
+pool, while every earlier TabPFN or TabICL test on a wide pool was within +-0.000004). With two days left and
+the D27/D31/D32 additions all below 4 of 5 folds, the expected gain is below the adoption bar.
+
+For the write-up, aphoristicartist's notebook draws model geometry from OOF vectors alone: rank correlation
+and clustering of members, and a fraud/clean score lattice that shows which score band holds the AUC still
+to be won. Both can be drawn from our `runs/` without training anything.
