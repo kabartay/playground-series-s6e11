@@ -2,7 +2,7 @@
 
 DRAFT, not posted. Fill in the [PRIVATE] fields after 2026-11-30 and remove this line.
 
-Private score [PRIVATE], rank [PRIVATE]. Both final files were chosen by nested 5-fold CV, never by the public board. Code, every run and every failure are in the repo: https://github.com/kabartay/playground-series-s6e11 (`docs/FINDINGS.md` is the long version of this post; `docs/DESIGN.md` logs all 35 rounds of decisions).
+Private score [PRIVATE], rank [PRIVATE]. Both final files were chosen by nested 5-fold CV, never by the public board. Code, every run and every failure are in the repo: https://github.com/kabartay/playground-series-s6e11 (`docs/FINDINGS.md` is the long version of this post; `docs/DESIGN.md` logs all 37 rounds of decisions).
 
 ## Results
 
@@ -76,6 +76,17 @@ Three small steps passed the 4-of-5 rule after that:
 - Ideas from older fraud competitions: undersampling bags (every fraud, 25% of legitimate rows per seed; Playground S3E4) 0.95033 against 0.95043; IEEE-CIS-style mean and SD per exact value, -0.0008 on 0 of 5 folds (the generator recombines values, so a value has no "client"); Isolation Forest and PCA reconstruction error, 0.811 alone without labels and nothing once 11,689 frauds are labelled.
 - Test predictions from one refit on all rows instead of the mean of the fold models. CV cannot see this choice, so we simulated it one level down (each outer fold as the test set): the GLM lost 0.0001 on 4 of 5 folds, the GLM-start booster gained 0.0001 on 3 of 5, following its round count. Kept the fold mean.
 - Pseudo-labelling: not run. A learning curve on the best booster (folds 0 and 1) still rises, by +0.0007 for the last 140k labelled rows. But with no train/test shift, pseudo-labels carry nothing the model that made them does not already know.
+- Wider zero-fraud zones (zone 2 velocity limit 5.8, zone 3 edge 34.3, from a 2026-11-28 notebook): +0.00001 on 5 of 5 folds with the published edges, but those were read off all training rows. Searching the same two edges on the training folds alone puts one held-out fraud in the zone (fold 0, -0.0004); CV 0.95266. Kept the four zones as they were.
+
+## Why more members stopped helping
+
+![Rank correlation and MDS map of 256 members](https://raw.githubusercontent.com/kabartay/playground-series-s6e11/main/docs/figures/members.png)
+
+The 256 members with OOF AUC of at least 0.945 (ours and public) have a median rank correlation of 0.976 and fall into 66 groups at correlation 0.99. Trees, GLMs, nets and language models overlap in one cloud.
+
+![Fraud rate by score and where the remaining AUC is lost](https://raw.githubusercontent.com/kabartay/playground-series-s6e11/main/docs/figures/stack.png)
+
+Each fraud costs AUC for every legitimate row scored above it. For the final stack, 75% of the remaining loss comes from the 25% of frauds scored between the 50th and 95th percentile, and under 1% from the 41% already in the top 1%. A new member helps only if it lifts those middle frauds, and members that agree at 0.976 rarely do. Both views need only out-of-fold vectors; the idea comes from aphoristicartist's "Geometry of what models learn" notebook.
 
 ## On the board
 
