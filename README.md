@@ -205,7 +205,7 @@ on the shared folds, so any set of runs can be stacked.
 | `import_public.py` | imports public OOF banks after fold, shape and AUC checks |
 | `stack_ideas.py`, `minmax_tails.py`, `residual.py` | stacker experiments (D28, D29) |
 | `adv_val.py`, `research_artefacts.py`, `research_ogmatch.py` | measurements: train/test shift, generator artefacts |
-| `research_board_sim.py`, `research_zone_ext.py`, `research_geometry.py` | board-model simulation (D35), wider zones (D36), member and stack figures (D37) |
+| `research_board_sim.py`, `research_zone_ext.py`, `research_geometry.py`, `research_d38.py` | board-model simulation (D35), wider zones (D36), member and stack figures (D37), Z1-Z14 zones and a 34-model pack (D38) |
 | `train_lm.py` | target-first GPT-2 member (GPU; launched on RunPod by `scripts/runpod_lm.py`) |
 | `train_fintfm.py`, `train_readout.py`, `probe_readout.py` | FinTFM members and probes |
 

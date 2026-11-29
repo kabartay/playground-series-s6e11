@@ -11,8 +11,12 @@ rows added to each training fold (0 = not used).
 
 | Run | Round | Model | Features | Orig | CV AUC | Fold SD |
 | --- | --- | --- | --- | --- | --- | --- |
+| stack_pub4wz + monya1's 14 rectangles Z1-Z14 as published (D38; read off all training rows, so optimistic) | 26 | zones 1-4 plus 13 rectangles on velocity, risk, hours since last transaction, 24 h count, distance, auth method; 66,749 held-out zone rows, 0 frauds by construction; not adopted: the in-fold search loses |  |  | 0.95280 |  |
+| stack_pub4wz + monya1's seven rectangles Z1-Z7 as published (D38; optimistic) | 26 | zones 1-4 plus six rectangles; 43,086 held-out zone rows, 0 frauds by construction; not adopted |  |  | 0.95275 |  |
 | stack_pub4wz + mzishran's wider zones 2 and 3 (D36; edges read off all training rows, so optimistic) | 23 | zone 2 velocity <= 5.8, zone 3 risk edge 34.3; up on 5 of 5 folds by 0.00001, not adopted: the in-fold search of the same edges loses |  |  | 0.95274 |  |
 | stack_pub4wz: mean of 4 nested stacks (stack_pub5, wide LM, DavutKursun wall, dhananjayk2609 wide), + zones 1-4 (D31) | 22 | fit-free logit-rank average, zone rows sent to the bottom; up on 5 of 5 folds over stack_pubwz | | | **0.95273** | |
+| stack_pub4wz + monya1's 34-model OOF pack at weight 0.1 (D38) | 26 | fit-free logit-rank mean, zones 1-4; pack alone 0.95180, rank correlation 0.991 with the mean of four; up on 3 of 5, not adopted |  |  | 0.95273 |  |
+| stack_pub4wz + monya1's 34-model OOF pack as a fifth equal component (D38) | 26 | weight 0.2, zones 1-4; up on 2 of 5, not adopted |  |  | 0.95270 |  |
 | stack_pub4wz + bagged own stack as a fifth (D32 main test; 16 logistic stackers on random halves of D20's 173 members) | 22 | fit-free mean of 5, + zones; up on 0 of 5 folds, not adopted |  |  | 0.95269 |  |
 | nested logistic weights of the four stacks in stack_pub4wz (D32) | 22 | logistic on 4 logit-ranks, + zones; up on 2 of 5 folds |  |  | 0.95268 |  |
 | stack_pub4wz + zone 2 velocity and zone 3 risk edges searched in-fold (D36) | 23 | just below the lowest training-fold fraud; one fraud sent to the bottom in fold 0 (-0.00040), not adopted |  |  | 0.95266 |  |
@@ -29,8 +33,10 @@ rows added to each training fold (0 = not used).
 | stack_pub5 + r22_lgb_l4_us25x4 (D32) | 22 | logistic (C=0.01) on 23 OOF; up on 1 of 5 folds, not adopted |  |  | 0.95247 |  |
 | stack_pub5 + r21_gbx_rank_p1 (D30) | 21 | logistic (C=0.01) on 23 OOF; up on 1 of 5 folds, not adopted (rank-normalised p1n 0.95235, p8n 0.95230) | | | 0.95246 | |
 | stack_pub5 + pub_mg_realmlp_4ep (D31) | 22 | logistic (C=0.01) on 23 OOF; up on 3 of 5 folds, not adopted | | | 0.95247 | |
+| stack_pub4wz + Z1-Z7 edges searched in-fold (D38) | 26 | each rectangle's last edge just below the lowest training-fold fraud; 6 held-out frauds sent to the bottom; up on 2 of 5, not adopted |  |  | 0.95246 |  |
 | stack_pub5 + r20_fintfm_ro (D29) | 20 | logistic (C=0.01) on 23 OOF; up on 1 of 5 folds, not adopted | | | 0.95245 | |
 | stack_pub5 + both Storyteller GPT-2 members (D30) | 21 | logistic (C=0.01) on 24 OOF; up on 2 of 5 folds, not adopted | | | 0.95240 | |
+| stack_pub4wz + Z1-Z14 edges searched in-fold (D38) | 26 | as above, 14 rectangles; 11 held-out frauds sent to the bottom; up on 0 of 5, not adopted |  |  | 0.95236 |  |
 | stack: own 21 + public 156 (D21) | 9 | logistic (C=0.01) on 177 OOF | | | 0.95233 | |
 | stack: own 21 + public 152 (D20) | 9 | logistic (C=0.01) on 173 OOF | | | 0.95225 | |
 | stack: D20 without busyaprime's 27 boosters (D21) | 9 | logistic (C=0.01) on 146 OOF | | | 0.95219 | |
@@ -1461,3 +1467,37 @@ Reading: three quarters of the remaining loss sits with the 25% of frauds scored
 percentile. A member adds AUC only if it ranks those frauds higher than the pool does, and the pool's
 members agree with each other at a median 0.976, which is why D27-D36 additions stayed below 4 of 5 folds.
 
+
+## D38. Round twenty-six: notebooks of 2026-11-29, more zones and a 34-model pack (null)
+
+Why: three notebooks of 2026-11-29 (public 0.95792 to 0.95798), read as text. All three are public-board
+blends (D35), so their scores say nothing about the private board. Two of their parts can be checked on
+our folds; `src/research_d38.py` scores both on the unzoned `stack_pub4wz` OOF.
+
+**More zones.** monya1 widens our zones into seven rectangles (Z1-Z7: 43,086 training rows, 0 frauds), and
+rishabhbafnaiiitd adds seven more on hours since the last transaction, the 24-hour count, distance from home
+and auth method (Z1-Z14: 66,749 rows, 0 frauds; 28,548 test rows). Every edge was read off all training rows.
+The honest form searches each rectangle's last edge on the four training folds (just below the lowest fraud
+there) and applies it to the held-out fold:
+
+| Zones | CV | Folds | Up on current | Held-out zone rows | Frauds among them |
+| --- | --- | --- | --- | --- | --- |
+| current zones 1-4 | 0.95273 | 0.95193 0.95276 0.95755 0.95293 0.94851 | | 39,149 | 0 |
+| + Z1-Z7 as published | 0.95275 | 0.95194 0.95277 0.95756 0.95295 0.94853 | 5 of 5 | 43,086 | 0 |
+| + Z1-Z7 edges searched in-fold | 0.95246 | 0.95194 0.95199 0.95723 0.95264 0.94853 | 2 of 5 | 45,191 | 6 |
+| + Z1-Z14 as published | 0.95280 | 0.95199 0.95283 0.95762 0.95299 0.94860 | 5 of 5 | 66,749 | 0 |
+| + Z1-Z14 edges searched in-fold | 0.95236 | 0.95177 0.95201 0.95720 0.95272 0.94810 | 0 of 5 | 75,448 | 11 |
+
+Reading: as in D36, the published values pass because zero frauds is built in. The same search run on
+four fifths of the rows lets 6 and 11 held-out frauds into the zones, and each one sent to the bottom costs
+more than all the zone rows gain. The test zones of the published rules would carry the same risk on the
+private board. Not adopted.
+
+**monya1's 34-model OOF pack** (`monya1/s6e11-34m-lm-oof-pack`, no licence or method stated; GPT-2, LLR
+features, RealMLP/TabResNet, pseudo-labelled GBDTs, CatBoost). Its ids and per-fold AUCs fit our folds:
+0.95180 alone (0.95061 0.95209 0.95685 0.95231 0.94734), rank correlation 0.991 with the mean of four. As a
+fifth equal component of the mean it gives 0.95270 (2 of 5 folds up), at weight 0.1 0.95273 (3 of 5). Not
+adopted. cartoonistbeard's XGBoost OOF (0.95164, used by both notebooks) early-stops on the fold it scores and
+takes another stack's OOF as a feature, so it was not tested.
+
+Finals unchanged: `stack_pub4wz` and `stack_pubwz`.
