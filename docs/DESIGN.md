@@ -1501,3 +1501,11 @@ adopted. cartoonistbeard's XGBoost OOF (0.95164, used by both notebooks) early-s
 takes another stack's OOF as a feature, so it was not tested.
 
 Finals unchanged: `stack_pub4wz` and `stack_pubwz`.
+
+**Last sweep (2026-11-30, 20:10 UTC, nothing run).** Twelve notebooks of 29-30 November read as text. The public
+top (0.95799-0.95824) is one rank chain of board files plus zone masks; ahmednourallah's "verified zero-fraud
+regions" (cells of at least 750 rows with no fraud, found over thousands of predicate pairs) were rerun in-fold
+by mathsonchain: 133 held-out frauds sent to the bottom over 15 folds, down on 15 of 15, the same failure as
+D36 and D38. mathsonchain's own final is level with ours (CV about 0.95273, public 0.95328). evgendvorkin's
+stack (OOF 0.95277, public 0.95356) chooses its weights and corrections on the full OOF, so its figure is
+optimistic. The rest are baselines or board blends. Finals unchanged.
