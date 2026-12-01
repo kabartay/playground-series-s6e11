@@ -2,16 +2,17 @@
 
 DRAFT, not posted. Fill in the [PRIVATE] fields after 2026-11-30 and remove this line.
 
-Private score [PRIVATE], rank [PRIVATE]. Both final files were chosen by nested 5-fold CV, never by the public board. Code, every run and every failure are in the repo: https://github.com/kabartay/playground-series-s6e11 (`docs/FINDINGS.md` is the long version of this post; `docs/DESIGN.md` logs all 37 rounds of decisions).
+Private score 0.94927, rank [PRIVATE]. Both final files were chosen by nested 5-fold CV, never by the public board. Code, every run and every failure are in the repo: https://github.com/kabartay/playground-series-s6e11 (`docs/FINDINGS.md` is the long version of this post; `docs/DESIGN.md` logs all 38 rounds of decisions).
 
 ## Results
 
 | File | CV (nested, 5-fold) | Public | Private |
 | --- | --- | --- | --- |
-| `stack_pub4wz` (final pick) | 0.95273 | 0.95325 | [PRIVATE] |
-| `stack_pubwz` (final pick) | 0.95263 | 0.95293 | [PRIVATE] |
-| `stack_pub5z` | 0.95254 | 0.95288 | [PRIVATE] |
-| `stack_r12z` (own models only, no public files) | 0.95143 | 0.95164 | [PRIVATE] |
+| `stack_pub4wz` (final pick) | 0.95273 | 0.95325 | 0.94927 |
+| `stack_pubwz` (final pick) | 0.95263 | 0.95293 | 0.94847 |
+| `stack_pub5z` | 0.95254 | 0.95288 | 0.94861 |
+| `stack_pub4` (own 21 + 152 public members, not picked) | 0.95225 | 0.95219 | 0.94931 |
+| `stack_r12z` (own models only, no public files) | 0.95143 | 0.95164 | 0.94835 |
 | Best single model, GLM-start LightGBM, 3 seeds | 0.95098 | not submitted | |
 
 CV here is 5-fold stratified ROC-AUC on the 699,960 training rows (seed 42). Stack CVs are nested: the stacker is fitted on four folds of member OOF predictions and scored on the fifth.
