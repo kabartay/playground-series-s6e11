@@ -1,4 +1,4 @@
-"""Card image for the Kaggle write-up (560 x 280 px): nested CV against private score of our scored stacks.
+"""Card image for the Kaggle write-up (1120 x 560 px): nested CV against private score of our stacks.
 
 Scores are copied from the Submissions page after the close (2026-12-01); no data file is read.
 
@@ -91,7 +91,7 @@ def main() -> int:
     ax.scatter([], [], s=30, color=BLUE, label="other scored stacks")
     ax.legend(loc="lower right", fontsize=7, frameon=False, labelcolor=MUTED)
     fig.tight_layout(pad=0.6)
-    fig.savefig(OUT, dpi=100, facecolor=SURFACE)
+    fig.savefig(OUT, dpi=200, facecolor=SURFACE)
     print(f"wrote {OUT}")
     return 0
 
