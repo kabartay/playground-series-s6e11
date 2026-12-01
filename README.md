@@ -6,6 +6,7 @@
 ![XGBoost 3.4](https://img.shields.io/badge/XGBoost-3.4-blue.svg)
 ![CatBoost 1.2](https://img.shields.io/badge/CatBoost-1.2-blue.svg)
 ![Validation: nested 5-fold CV](https://img.shields.io/badge/validation-nested%205--fold%20CV-informational.svg)
+[![DOI](https://img.shields.io/badge/DOI-10.34740%2Fkaggle%2Fw%2F129649-blue.svg)](https://doi.org/10.34740/kaggle/w/129649)
 
 A personal entry to
 [Playground Series S6E11: Predicting Credit Card Fraud](https://www.kaggle.com/competitions/playground-series-s6e11),
@@ -275,3 +276,20 @@ Out-of-fold predictions came from:
 The target-first GPT-2 method is Chris Deotte's (S6E10 write-up), after Borisov et al., GReaT, ICLR 2023.
 The FinTFM notebook takes its shape from
 [Psi's TabPFN-3.5 starter](https://www.kaggle.com/code/philippsinger/tabpfn-3-5-starter-playground-series-s6e11).
+
+## Citation
+
+The write-up on Kaggle: [Picking by honest CV: GLM-start shallow trees and a mean of four stacks](https://www.kaggle.com/w/129649),
+DOI [10.34740/kaggle/w/129649](https://doi.org/10.34740/kaggle/w/129649).
+
+```bibtex
+@article{mukharbek_organokov_2026,
+  title={Picking by honest CV: GLM-start shallow trees and a mean of four stacks},
+  url={https://www.kaggle.com/w/129649},
+  DOI={10.34740/KAGGLE/W/129649},
+  journal={Kaggle},
+  publisher={Kaggle},
+  author={Mukharbek Organokov},
+  year={2026}
+}
+```
