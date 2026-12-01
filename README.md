@@ -279,7 +279,7 @@ The FinTFM notebook takes its shape from
 
 ## Citation
 
-The write-up on Kaggle: [Picking by honest CV: GLM-start shallow trees and a mean of four stacks](https://www.kaggle.com/w/129649),
+The write-up on Kaggle: [Picking by honest CV: GLM-start shallow trees and a mean of four stacks](https://www.kaggle.com/competitions/playground-series-s6e11/writeups/picking-by-honest-cv),
 DOI [10.34740/kaggle/w/129649](https://doi.org/10.34740/kaggle/w/129649).
 
 ```bibtex
