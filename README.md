@@ -277,6 +277,12 @@ The target-first GPT-2 method is Chris Deotte's (S6E10 write-up), after Borisov 
 The FinTFM notebook takes its shape from
 [Psi's TabPFN-3.5 starter](https://www.kaggle.com/code/philippsinger/tabpfn-3-5-starter-playground-series-s6e11).
 
+## Predictions on Hugging Face
+
+OOF and test predictions of six own models (GLM-start LightGBM, XGBoost and CatBoost, two GLMs, RealMLP) on the
+shared folds, plus the `stack_r12z` test scores: [kabartay/s6e11-oof-predictions](https://huggingface.co/datasets/kabartay/s6e11-oof-predictions)
+(CC BY 4.0, no competition features or labels).
+
 ## Citation
 
 The write-up on Kaggle: [Picking by honest CV: GLM-start shallow trees and a mean of four stacks](https://www.kaggle.com/competitions/playground-series-s6e11/writeups/picking-by-honest-cv),
