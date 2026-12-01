@@ -22,7 +22,7 @@
 
 ## Final result (2026-12-01)
 
-Private AUC **0.94927** (`stack_pub4wz`; `stack_pubwz` 0.94847). Public rank 779 of 3,769 teams at the close.
+Private AUC **0.94927** (`stack_pub4wz`; `stack_pubwz` 0.94847), private rank **358 of 3,769** teams (public rank 779).
 Our best private file was `stack_pub4` (0.94931, not a final pick). Every file scored about 0.003 lower on private
 than on public; the stacks built on goodpjw2008's wide LM stack alone lost about 0.0045. The write-up
 (`docs/WRITEUP.md`) is published as

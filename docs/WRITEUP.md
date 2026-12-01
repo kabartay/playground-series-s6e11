@@ -1,4 +1,4 @@
-Private AUC 0.94927. Both final files were chosen by nested 5-fold CV, never by the public board. The code, every run and every failure are in the repo: https://github.com/kabartay/playground-series-s6e11 (`docs/DESIGN.md` logs all 38 rounds of decisions; `docs/FINDINGS.md` is the long version of this post).
+Private AUC 0.94927, rank 358 of 3,769. Both final files were chosen by nested 5-fold CV, never by the public board. The code, every run and every failure are in the repo: https://github.com/kabartay/playground-series-s6e11 (`docs/DESIGN.md` logs all 38 rounds of decisions; `docs/FINDINGS.md` is the long version of this post).
 
 ## Results
 
