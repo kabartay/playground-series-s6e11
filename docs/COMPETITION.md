@@ -20,6 +20,15 @@
   (`DESIGN.md`, D7). Notebooks that report their own cross-validation reach about 0.9503-0.9513 OOF.
 - This entry chooses models by 5-fold cross-validation only.
 
+## Final result (2026-12-01)
+
+Private AUC **0.94927** (`stack_pub4wz`; `stack_pubwz` 0.94847). Public rank 779 of 3,769 teams at the close.
+Our best private file was `stack_pub4` (0.94931, not a final pick). Every file scored about 0.003 lower on private
+than on public; the stacks built on goodpjw2008's wide LM stack alone lost about 0.0045. The write-up
+(`docs/WRITEUP.md`) is published as
+[Picking by honest CV](https://www.kaggle.com/competitions/playground-series-s6e11/writeups/picking-by-honest-cv)
+(DOI [10.34740/kaggle/w/129649](https://doi.org/10.34740/kaggle/w/129649)).
+
 ## Our submissions
 
 Final selection (marked on Kaggle 2026-11-21): `stack_pub4wz.csv` and `stack_pubwz.csv`, the two best files by CV
